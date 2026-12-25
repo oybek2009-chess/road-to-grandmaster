@@ -255,6 +255,68 @@ body.board-dragging,body.board-dragging *{cursor:grabbing!important;user-select:
 .material-config select option{background:var(--panel);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.focus-stage .square{transition:none}}
 
+/* Material library: genuine Cycles studio-rendered sprites, board samples and surface textures.
+   Each 6×3 atlas contains both teams, two board squares and a specimen sphere.
+   The vector-free 2D sprites retain all pointer/keyboard chess controls. */
+body.pbr-piece-ready.sprites-ready .focus-stage .square>.piece,
+body.pbr-piece-ready.sprites-ready .drag-ghost>.piece,
+body.pbr-piece-ready.sprites-ready .promo button[data-promo] .piece{
+ background-image:var(--pbr-piece-atlas);
+ background-size:600% 300%;
+ filter:drop-shadow(0 1.5px 1px #0008) drop-shadow(0 0 .65px #ffffff55);
+}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece.black,
+body.pbr-piece-ready.sprites-ready .drag-ghost .piece.black,
+body.pbr-piece-ready.sprites-ready .promo .piece.black{filter:drop-shadow(0 1.5px 1px #0009) drop-shadow(0 0 .65px #ffffff82)}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="K"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="K"]{background-position:0% 0%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="Q"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="Q"],body.pbr-piece-ready.sprites-ready .promo .piece[data-piece="Q"]{background-position:20% 0%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="R"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="R"],body.pbr-piece-ready.sprites-ready .promo .piece[data-piece="R"]{background-position:40% 0%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="B"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="B"],body.pbr-piece-ready.sprites-ready .promo .piece[data-piece="B"]{background-position:60% 0%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="N"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="N"],body.pbr-piece-ready.sprites-ready .promo .piece[data-piece="N"]{background-position:80% 0%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="P"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="P"]{background-position:100% 0%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="k"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="k"]{background-position:0% 50%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="q"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="q"],body.pbr-piece-ready.sprites-ready .promo .piece[data-piece="q"]{background-position:20% 50%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="r"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="r"],body.pbr-piece-ready.sprites-ready .promo .piece[data-piece="r"]{background-position:40% 50%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="b"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="b"],body.pbr-piece-ready.sprites-ready .promo .piece[data-piece="b"]{background-position:60% 50%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="n"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="n"],body.pbr-piece-ready.sprites-ready .promo .piece[data-piece="n"]{background-position:80% 50%}
+body.pbr-piece-ready.sprites-ready .focus-stage .piece[data-piece="p"],body.pbr-piece-ready.sprites-ready .drag-ghost .piece[data-piece="p"]{background-position:100% 50%}
+body.pbr-board-ready .focus-stage .square{
+ --pbr-tint:#ffffff24;--pbr-highlight:transparent;
+ background-image:linear-gradient(var(--pbr-highlight),var(--pbr-highlight)),linear-gradient(var(--pbr-tint),var(--pbr-tint)),var(--pbr-board-atlas);
+ background-size:100% 100%,100% 100%,600% 300%;
+ background-position:center,center,0% 100%;
+ background-repeat:no-repeat;
+}
+body.pbr-board-ready .focus-stage .square.dark{--pbr-tint:#02060b33;background-position:center,center,20% 100%}
+body.pbr-board-ready .focus-stage .square.last{--pbr-highlight:#bcda6c50}
+body.pbr-board-ready .focus-stage .square.sel{--pbr-highlight:#efc66c70}
+body.pbr-board-ready .focus-stage .square.incheck{--pbr-highlight:#d34d41a0}
+body.pbr-board-ready[data-board-material="carbon"] .focus-stage .square{background-size:100% 100%,100% 100%,600% 300%}
+body.pbr-board-ready .focus-stage .board{border:5px solid var(--board-frame);box-shadow:0 1px 0 1px #fff2,0 9px 34px #0008,0 25px 70px #0004}
+body.pbr-board-ready .focus-stage .square{box-shadow:inset 0 0 0 .35px #0002}
+body.pbr-board-ready .focus-stage .square.sel{box-shadow:inset 0 0 0 3px #f6d99b}
+body.pbr-board-ready .focus-stage .square.dark .coord{color:#f2f1ec;text-shadow:0 0 2px #0009}
+body.pbr-board-ready .focus-stage .square .coord{color:#26313b;text-shadow:0 0 2px #fff8}
+/* Physically shaded swatch texture softly layered into interface surfaces. */
+body.pbr-interface-ready{--texture-veil:#101217a6;--texture-veil-bottom:#0c0e12bd}
+body.pbr-interface-ready[data-material="ceramic"]{--texture-veil:#fff9ecc9;--texture-veil-bottom:#e6dfcde0}
+body.pbr-interface-ready .focus-header,body.pbr-interface-ready .focus-drawer,body.pbr-interface-ready .progress-page .panel,body.pbr-interface-ready .progress-page .stat{
+ background-image:linear-gradient(155deg,var(--texture-veil),var(--texture-veil-bottom)),var(--pbr-interface-surface);
+ background-size:cover,300px 300px;background-repeat:no-repeat,repeat;
+}
+body.pbr-interface-ready .focus-icon,body.pbr-interface-ready .focus-plan,body.pbr-interface-ready .focus-toolbar .secondary,body.pbr-interface-ready .focus-toolbar .ghost{
+ background-image:linear-gradient(155deg,var(--texture-veil),var(--texture-veil-bottom)),var(--pbr-interface-surface);
+ background-size:cover,160px 160px;background-repeat:no-repeat,repeat;
+}
+body.pbr-interface-ready .focus-drawer{box-shadow:-14px 0 60px #0006,inset 1px 0 0 #fff2}
+.material-card .material-sample{width:74px;height:74px;background-image:var(--pbr-preview,var(--swatch));background-size:600% 300%;background-repeat:no-repeat;background-position:40% 100%;border-radius:0;box-shadow:none}
+.material-card{min-height:107px;padding:3px 3px 9px;gap:0}
+.material-config{margin-bottom:14px}
+.material-loading{margin:0 0 12px;font-size:11px;color:var(--muted);display:none}
+.material-loading[data-loading="true"]{display:block}
+@media(max-width:740px){body.pbr-board-ready .focus-stage .board{border-width:3px}}
+body[data-material="ceramic"]{--panel:#ede8df;--side:#e6e1d8}
+
 </style>
 </head>
 <body>
@@ -367,16 +429,27 @@ document.body.dataset.material=material;
 let boardChoice='auto',pieceChoice='auto';
 const validSurface=v=>v==='auto'||v==='classic'||materialDefs.some(x=>x[0]===v);
 try{const b=localStorage.getItem('rtg-board-material-v1'),p=localStorage.getItem('rtg-piece-material-v1');if(validSurface(b))boardChoice=b;if(validSurface(p))pieceChoice=p}catch{}
-function syncBoardMaterial(){document.body.dataset.boardMaterial=boardChoice==='auto'?material:boardChoice;document.body.dataset.pieceMaterial=pieceChoice==='auto'?material:pieceChoice}
+const pbrCache=new Map(),pbrTokens={board:0,piece:0,interface:0},pbrActive={board:null,piece:null,interface:null};
+function pbrAsset(key,surface=false){return './pbr-materials/'+key+(surface?'-surface':'')+'.webp'}
+function preloadMaterialImage(url){if(pbrCache.has(url))return pbrCache.get(url);const image=new Image();const promise=new Promise((resolve,reject)=>{image.onload=()=>resolve(image);image.onerror=()=>{pbrCache.delete(url);reject(new Error('Material image unavailable'))};image.src=url});pbrCache.set(url,promise);return promise}
+function materialLoading(){const el=document.querySelector('.material-loading');if(el)el.dataset.loading=String(Object.keys(pbrActive).some(k=>pbrActive[k]==='loading'))}
+function loadPbr(slot,key){
+ const token=++pbrTokens[slot],className='pbr-'+slot+'-ready',property='--pbr-'+slot+(slot==='interface'?'-surface':'-atlas');
+ if(key==='classic'){document.body.classList.remove(className);document.body.style.removeProperty(property);pbrActive[slot]=null;materialLoading();return}
+ const url=pbrAsset(key,slot==='interface');pbrActive[slot]='loading';materialLoading();
+ preloadMaterialImage(url).then(()=>{if(token!==pbrTokens[slot])return;document.body.style.setProperty(property,'url("'+url+'")');document.body.classList.add(className);pbrActive[slot]=key;materialLoading()}).catch(()=>{if(token!==pbrTokens[slot])return;document.body.classList.remove(className);document.body.style.removeProperty(property);pbrActive[slot]=null;materialLoading()})
+}
+function syncBoardMaterial(){const b=boardChoice==='auto'?material:boardChoice,p=pieceChoice==='auto'?material:pieceChoice;document.body.dataset.boardMaterial=b;document.body.dataset.pieceMaterial=p;loadPbr('board',b);loadPbr('piece',p);loadPbr('interface',material)}
+
 syncBoardMaterial();
 function materialOptions(v){return [['auto','Как интерфейс'],['classic','Классика'],...materialDefs.map(m=>[m[0],m[1]])].map(([k,t])=>'<option value="'+k+'" '+(k===v?'selected':'')+'>'+t+'</option>').join('')}
 function setSurface(kind,v){if(!validSurface(v))return;if(kind==='board')boardChoice=v;else if(kind==='piece')pieceChoice=v;else return;try{localStorage.setItem('rtg-'+kind+'-material-v1',v)}catch{}syncBoardMaterial()}
 document.addEventListener('change',e=>{const target=e.target;if(target.id==='board-material-select')setSurface('board',target.value);if(target.id==='piece-material-select')setSurface('piece',target.value)});
 
 let drawerOpen=false,drawerTab='plan',detailHTML='',lastDrawerTrigger=null;
-function materialHTML(){return '<p class="material-desc">Материал меняет интерфейс, доску и фигуры. При желании выбери их отдельно.</p><div class="material-config"><label>Доска<select class="field" id="board-material-select">'+materialOptions(boardChoice)+'</select></label><label>Фигуры<select class="field" id="piece-material-select">'+materialOptions(pieceChoice)+'</select></label></div><div class="material-grid">'+materialDefs.map(m=>'<button class="material-card" data-material-key="'+m[0]+'" aria-pressed="'+(m[0]===material)+'"><span class="material-sample" style="--swatch:'+m[2]+'"></span><span>'+m[1]+'</span></button>').join('')+'</div>'}
+function materialHTML(){return '<p class="material-desc">15 физических материалов: реальные 3D-рендеры, металлические блики, прозрачность и текстуры. Доску и фигуры можно выбрать отдельно.</p><div class="material-config"><label>Доска<select class="field" id="board-material-select">'+materialOptions(boardChoice)+'</select></label><label>Фигуры<select class="field" id="piece-material-select">'+materialOptions(pieceChoice)+'</select></label></div><div class="material-loading" data-loading="false">Загрузка материала…</div><div class="material-grid">'+materialDefs.map(m=>'<button class="material-card" data-material-key="'+m[0]+'" aria-pressed="'+(m[0]===material)+'"><span class="material-sample" style="--swatch:'+m[2]+';--pbr-preview:url('+pbrAsset(m[0])+')"></span><span>'+m[1]+'</span></button>').join('')+'</div>'}
 function syncDrawer(){const d=$('#focus-drawer'),scrim=$('#drawer-scrim');if(!d)return;d.classList.toggle('open',drawerOpen);scrim.classList.toggle('open',drawerOpen);d.setAttribute('aria-hidden',String(!drawerOpen));d.inert=!drawerOpen;document.querySelectorAll('[data-drawer-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.drawerTab===drawerTab);b.setAttribute('aria-selected',String(b.dataset.drawerTab===drawerTab))});document.querySelectorAll('[data-drawer-content]').forEach(el=>el.hidden=el.dataset.drawerContent!==drawerTab)}
-function openDrawer(tab){if(tab==='details'&&!detailHTML)tab='plan';lastDrawerTrigger=document.activeElement;drawerTab=tab;drawerOpen=true;syncDrawer();$('#drawer-close')?.focus()}
+function openDrawer(tab){materialLoading();if(tab==='details'&&!detailHTML)tab='plan';lastDrawerTrigger=document.activeElement;drawerTab=tab;drawerOpen=true;syncDrawer();$('#drawer-close')?.focus()}
 function closeDrawer(restore=true){drawerOpen=false;syncDrawer();if(restore&&lastDrawerTrigger?.isConnected)lastDrawerTrigger.focus()}
 function drawerHTML(){return '<button class="drawer-scrim" id="drawer-scrim" data-action="close-drawer" tabindex="-1" aria-label="Закрыть панель"></button><aside class="focus-drawer" id="focus-drawer" role="dialog" aria-label="Панель тренировки" aria-modal="true" aria-hidden="true" inert><div class="drawer-header"><h2>Тренировка</h2><button class="focus-icon drawer-close" id="drawer-close" data-action="close-drawer" aria-label="Закрыть">×</button></div><div class="drawer-tabs" role="tablist"><button role="tab" data-drawer-tab="plan">План</button>'+(detailHTML?'<button role="tab" data-drawer-tab="details">Раздел</button>':'')+'<button role="tab" data-drawer-tab="materials">Материалы</button></div><div data-drawer-content="plan">'+dailyHTML()+'</div>'+(detailHTML?'<div data-drawer-content="details">'+detailHTML+'</div>':'')+'<div data-drawer-content="materials">'+materialHTML()+'</div></aside>'}
 function applyMaterial(m){if(!materialDefs.some(x=>x[0]===m))return;material=m;document.body.dataset.material=m;syncBoardMaterial();try{localStorage.setItem('rtg-material-v1',m)}catch{}document.querySelectorAll('[data-material-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.materialKey===m)))}
